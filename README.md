@@ -2,16 +2,18 @@
 
 A Claude plugin that drafts an Associate Product Manager's weekly accountability report from your own Slack activity, Jira sprint boards and past Confluence reports. It writes the Blockers & Decisions and Stakeholder Touchpoints sections with judgement, so only high-value entries make the report. Draft only: you review and publish.
 
+Built by [Nancy Muorah](https://github.com/nancymuorah), Associate Product Manager. Free to use under the MIT licence.
+
 ## Install
 
 In Claude Code:
 
 ```
-/plugin marketplace add OWNER/apm-weekly-report
+/plugin marketplace add nancymuorah/apm-weekly-report
 /plugin install apm-weekly-report@apm-skills
 ```
 
-Replace `OWNER` with the GitHub account that hosts this repository.
+Then start a new session and run `/apm-weekly-report:weekly-accountability-report`.
 
 No plugin support? Download `dist/weekly-accountability-report.zip` and upload it where your Claude app accepts a skill file.
 
