@@ -1,0 +1,112 @@
+---
+name: weekly-accountability-report
+description: Draft an APM's weekly accountability report from the author's own Slack activity, Jira sprint boards and past Confluence reports, as an editable draft with every unverified item flagged. Applies judgement to Sections 3 (Blockers & Decisions) and 4 (Stakeholder Touchpoints) so only high-value entries make the cut. Use every Friday, or when asked to draft, refresh, tighten or back-test a weekly report. Never publishes without an explicit go-ahead.
+---
+
+# Weekly accountability report (v1.0)
+
+Turns a week of scattered work (chats, tickets, meetings) into a draft of the standard weekly report. The report is about **what the author did and the value it created**. A human reviews and publishes. This skill never submits, posts or publishes on its own.
+
+Nothing here is company data. Replace the placeholders in angle brackets for your own team.
+
+## First, read these
+- `references/sections-3-and-4.md`: how to reason and write the two sections that carry the most weight (Blockers & Decisions, Stakeholder Touchpoints). Read it before drafting either section.
+- `references/mistake-log.md`: mistakes already made while building this skill, with the rule that prevents each. Read before every run and add to it whenever the author corrects you.
+
+## Inputs to confirm once
+- Author's Slack user id, reporting manager, squad name, report template (Sections 1 to 7).
+- The Jira projects or boards the report spans: `<BOARD_A>`, `<BOARD_B>`. Find the story points field for your site (a `customfield_xxxxx`).
+- Where past reports live: Confluence space `<SPACE>`, parent page `<PARENT>`, title pattern `<Name> — Week NN — Mon DD, YYYY to Mon DD, YYYY`.
+- Connected tools: Slack, Jira and Confluence (read access is enough), plus a place to write the draft. Each user connects their own accounts.
+
+## Principles (do not break)
+1. **Actor focus, without first person.** The report is about the author. Write verb-led past-tense fragments ("Escalated...", "Secured..."). Other people's replies are evidence of outcome only. Never credit the author with a result that was not theirs, and never attribute another team's work or decision to the author.
+2. **No inventing.** A claim needs Slack, Jira or the author's own answer behind it. Otherwise flag it for confirmation.
+3. **Ask, don't guess.** Calls and meetings often leave no Slack trace. Do not pull meeting data (too noisy). For each last-week commitment without clear evidence, ask the author one short question.
+4. **Roles come from Slack profiles.** Look up each person's title. If the profile and an earlier report disagree, use the author's wording and flag the mismatch. Never infer a person's pronouns from a name; use the name.
+5. **Honest tone.** Specific and clear, never inflated. Slipped or partial work is stated plainly, with the reason and what the author did about it.
+6. **Judgement over completeness.** Not every message or ticket earns an entry. Select, do not transcribe. Apply the value filter below.
+7. **Filter.** Drop personal chats, greetings, bots, alert channels, people-management talk and anything not about delivery.
+8. **Human approves.** Draft first. Publish only on the author's explicit go-ahead.
+9. **Privacy.** Keep company-confidential detail out of anything outside the company's own tools. Use synthetic data when teaching or sharing this skill.
+
+## Value filter (Sections 3 and 4)
+Readers include senior stakeholders judging the author's value. Menial entries undercut that.
+
+Keep an entry only if it:
+- changed a decision, date, scope or risk; or
+- unblocked, or is blocking, delivery to a bank, partner or release; or
+- showed something the author delivered to a stakeholder outside the squad (demo, release, partner call).
+
+Drop entries that are routine squad rhythm (standups, reminders, chasing updates), notices to the reporting manager (who reviews the report), ticket housekeeping or permissions, or anything already covered in another section (leave handover belongs in Section 6).
+
+Test: if the Chief Product Officer would skim past it, it does not belong.
+
+## Pipeline
+| Step | Kind | What to do |
+|---|---|---|
+| 0 | Setup | Compute the week number and Monday to Friday dates; fill the metadata fields. |
+| 1 | Fetch | Slack: search the author's own messages one day at a time (`from:<author> on:<date>`, page with the cursor). Include DMs, group chats, channels and threads. |
+| 2 | Fetch | Jira: query each project's open sprint with quoted project keys, requesting summary, status, parent, type, assignee and story points. Summarise large outputs with a script (group by epic and status); never read them raw. Also search tickets created since Monday to catch blockers raised late. |
+| 3 | Fetch | Confluence: find last week's report. Its Section 6 becomes this week's Section 2. Read the last two published reports and match their register. |
+| 4 | Group | Turn message fragments into conversations (channel, thread, person, topic). |
+| 5 | Filter | Drop non-delivery content (principle 7), then apply the value filter. |
+| 6 | Classify | Tag each conversation: chase status, clarify requirement, escalate risk, coordinate, unblock, set target or decision, run a ceremony. Questions and follow-ups are valid evidence of proactive work. |
+| 7 | Entry | Build one entry per workstream: issue, what the author did, outcome, people (with roles), next step. Merge repeated conversations about one issue. |
+| 8 | Assemble | Fill Sections 1 to 6 (mapping below). Write Sections 3 and 4 using `references/sections-3-and-4.md`. |
+| 9 | Ask | List items to verify and ask the author in one batch. |
+| 10 | Check | Every claim backed; roles checked; every blocker has a ticket link; statuses match evidence; no carried-over blockers; follow-up fields never blank; tone honest. |
+| 11 | Hand over | Give the author the draft. After edits, refresh Section 1 from Jira just before submission. |
+
+## Section mapping
+| Section | Source |
+|---|---|
+| Metadata | Computed: week number, Monday to Friday range, submission date. |
+| 1. Sprint snapshot | Jira, all boards. Planned state carried from last report; actual state counted by status with story points (`6 tasks · 9 pts. 6 Done (9 pts)`). Carry forward the reporting context (environment, interim definition of done, capacity, ticket accuracy) and flag what changed. |
+| 2. Promise vs delivered | Last week's Section 6, matched to Slack and Jira evidence plus the author's answers for gaps. |
+| 3. Blockers & Decisions | This week's evidence only. See `references/sections-3-and-4.md`. |
+| 4. Stakeholder Touchpoints | Consolidated engagements with outcomes. See `references/sections-3-and-4.md`. |
+| 5. Documentation & standards | Carry the standing rows forward. In the row "All blockers raised and tracked in Jira", list only the blockers that appear in this week's Section 3. Never carry over last week's tickets and never write "plus this week". |
+| 6. Next week's commitments | Open items from Section 2 and unresolved blockers, each with a measurable definition of done (date or named owner where one exists) and a Jira link. Account for planned leave and name who covers. |
+| 7. Manager feedback | Leave blank for the manager. |
+
+## Writing rules
+- Outcome first. One or two sentences per cell. No process narration.
+- Verb-led past-tense fragments. No first person.
+- Blocker and decision rows open with a bold headline: `System or party: the problem and its impact.`
+- No em dashes in prose. The only em dashes are those fixed by the template (title pattern and the "Yes — ..." follow-up label).
+- No inflated claims, corporate jargon or generic PM language. Do not sacrifice accuracy for impressive wording.
+- Keep open questions out of the report body. Put them in one short note above the draft, or an "Items to Verify Before Submission" list after Sections 3 and 4.
+
+## Publishing to Confluence (only on explicit go-ahead)
+Create the page in HTML under `<PARENT>`. Use status lozenges exactly as past reports do:
+`<span data-type="status" data-color="green" data-status-style="bold">Done</span>`
+
+| Meaning | Colour | Label |
+|---|---|---|
+| On track, done, delivered | green | On Track, Done, Delivered |
+| In progress, partial, follow-up required | yellow | In Progress, Partial, Yes — Next Week |
+| Blocker | red | Blocker |
+| Decision | blue | Decision |
+| At risk, no follow-up | neutral | AT RISK, No Follow-up |
+
+Use `<time datetime="YYYY-MM-DD">` for dates and an `@` mention for the reporting manager. Strip internal draft notes and confirm tags before publishing. Check how a past report is built first, because exported markdown drops lozenges and dates.
+
+## Known pitfalls
+- Slack keyword search across the whole company returns unrelated alerts. Always start from the author's own messages.
+- Slack search returns single messages, 20 per page. Page by day.
+- Jira search output is very large; summarise with a script.
+- JQL: quote project keys that are reserved words (for example `"ADD"`).
+- Markdown exports of Confluence pages drop fields. Do not treat blank exported fields as omissions.
+- Ticket counts change when people leave and tickets are reassigned.
+- "Delivered" must match the commitment as written, including its definition of done. If a dependency outside the author's control blocked part of it, use "Partial" and name the dependency.
+- Confirm the full attendee list and full names for any meeting before writing it up.
+
+## Back-test (to prove the skill works)
+Pick a past week. Draft Sections 2 to 4 and 6 from Slack and Jira only. Compare with the report actually submitted: threads covered, anything the draft found that the report missed, anything it claims that is unsupported. Record the result in the run log.
+
+## Run log
+Add one line per run: week, what was learned, what changed in this skill.
+
+## Before sharing
+Each user connects their own Slack, Atlassian and doc accounts. Check your company's rules on AI tools and sensitive data. Keep the pipeline read-only on Slack, Jira and Confluence.

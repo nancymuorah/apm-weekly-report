@@ -1,0 +1,13 @@
+{
+  "name": "apm-skills",
+  "owner": {
+    "name": "APM skills"
+  },
+  "plugins": [
+    {
+      "name": "apm-weekly-report",
+      "source": "./plugins/apm-weekly-report",
+      "description": "Drafts an APM weekly accountability report from Slack, Jira and past Confluence reports, with judgement-first Sections 3 and 4. Draft only."
+    }
+  ]
+}
