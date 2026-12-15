@@ -3,7 +3,7 @@ name: weekly-accountability-report
 description: Draft an APM's weekly accountability report from the author's own Slack activity, Jira sprint boards and past Confluence reports, as an editable draft with every unverified item flagged. Applies judgement to Sections 3 (Blockers & Decisions) and 4 (Stakeholder Touchpoints) so only high-value entries make the cut. Use every Friday, or when asked to draft, refresh, tighten or back-test a weekly report. Never publishes without an explicit go-ahead.
 ---
 
-# Weekly accountability report (v1.0)
+# Weekly accountability report (v1.1)
 
 Turns a week of scattered work (chats, tickets, meetings) into a draft of the standard weekly report. The report is about **what the author did and the value it created**. A human reviews and publishes. This skill never submits, posts or publishes on its own.
 
@@ -54,24 +54,25 @@ Test: if the Chief Product Officer would skim past it, it does not belong.
 | 6 | Classify | Tag each conversation: chase status, clarify requirement, escalate risk, coordinate, unblock, set target or decision, run a ceremony. Questions and follow-ups are valid evidence of proactive work. |
 | 7 | Entry | Build one entry per workstream: issue, what the author did, outcome, people (with roles), next step. Merge repeated conversations about one issue. |
 | 8 | Assemble | Fill Sections 1 to 6 (mapping below). Write Sections 3 and 4 using `references/sections-3-and-4.md`. |
-| 9 | Ask | List items to verify and ask the author in one batch. |
-| 10 | Check | Every claim backed; roles checked; every blocker has a ticket link; statuses match evidence; no carried-over blockers; follow-up fields never blank; tone honest. |
+| 9 | Ask | List items to verify and ask the author in one batch. Always include one question about meetings and calls with no Slack trace (partner demos, deployment huddles, bank calls), since they often carry the week's Section 4 touchpoints and the outcome of Section 2 commitments. |
+| 10 | Check | Every claim backed; roles checked; every blocker has a ticket link; statuses match evidence; no carried-over blockers; follow-up fields never blank; tone honest. Then run these list checks: (a) write out the tickets linked in Section 3 and the tickets listed in Section 5 and compare them in both directions, they must be identical; (b) every row of last week's Section 6 has a row in Section 2; (c) each Section 3 action cell is about 25 words or fewer; (d) every person in the Section 4 Stakeholder column has a name and a role. |
 | 11 | Hand over | Give the author the draft. After edits, refresh Section 1 from Jira just before submission. |
 
 ## Section mapping
 | Section | Source |
 |---|---|
 | Metadata | Computed: week number, Monday to Friday range, submission date. |
-| 1. Sprint snapshot | Jira, all boards. Planned state carried from last report; actual state counted by status with story points (`6 tasks · 9 pts. 6 Done (9 pts)`). Carry forward the reporting context (environment, interim definition of done, capacity, ticket accuracy) and flag what changed. |
-| 2. Promise vs delivered | Last week's Section 6, matched to Slack and Jira evidence plus the author's answers for gaps. |
+| 1. Sprint snapshot | Jira, all boards, as of Friday of the report week. If the run happens later, use each ticket's status history to reconstruct Friday, or state the date the counts were read and flag that later updates may be included. Planned state carried from last report; actual state counted by status with story points (`6 tasks · 9 pts. 6 Done (9 pts)`). Carry forward the reporting context (environment, interim definition of done, capacity, ticket accuracy) and flag what changed. |
+| 2. Promise vs delivered | Every row of last week's Section 6, including rows marked carried, matched to Slack and Jira evidence plus the author's answers for gaps. A commitment that also appears as a blocker in Section 3 still gets its own row here. Do not drop a row because its evidence is missing: mark it to confirm. |
 | 3. Blockers & Decisions | This week's evidence only. See `references/sections-3-and-4.md`. |
-| 4. Stakeholder Touchpoints | Consolidated engagements with outcomes. See `references/sections-3-and-4.md`. |
+| 4. Stakeholder Touchpoints | Consolidated engagements with outcomes. The Stakeholder column names each person with their role, as past reports do (`Full Name (Role)`), because this section records who the author engaged. See `references/sections-3-and-4.md`. |
 | 5. Documentation & standards | Carry the standing rows forward. In the row "All blockers raised and tracked in Jira", list only the blockers that appear in this week's Section 3. Never carry over last week's tickets and never write "plus this week". |
 | 6. Next week's commitments | Open items from Section 2 and unresolved blockers, each with a measurable definition of done (date or named owner where one exists) and a Jira link. Account for planned leave and name who covers. |
 | 7. Manager feedback | Leave blank for the manager. |
 
 ## Writing rules
-- Outcome first. One or two sentences per cell. No process narration.
+- Outcome first. One or two sentences per cell, about 25 words or fewer in the Section 3 Action Taken column. If a row needs more, it is probably two issues or carries process detail the reader does not need. No process narration.
+- Name people with their roles in Section 4. In other sections follow how past reports do it, and never quote message text.
 - Verb-led past-tense fragments. No first person.
 - Blocker and decision rows open with a bold headline: `System or party: the problem and its impact.`
 - No em dashes in prose. The only em dashes are those fixed by the template (title pattern and the "Yes — ..." follow-up label).
@@ -107,6 +108,8 @@ Pick a past week. Draft Sections 2 to 4 and 6 from Slack and Jira only. Compare 
 
 ## Run log
 Add one line per run: week, what was learned, what changed in this skill.
+
+- v1.1.0, back-test 1 (a week the skill had been built against, so not held-out): found every Section 3 item the author kept, but kept extra blockers whose outcome lived in meetings, missed meeting-only touchpoints, listed fewer tickets in Section 5 than in Section 3, ran Section 3 cells to 50 to 80 words, left out a carried commitment in Section 2, and read Jira after sprint end. Changes: list checks added to step 10, Section 4 names with roles, Friday snapshot rule, carried-row rule, meetings question in step 9.
 
 ## Before sharing
 Each user connects their own Slack, Atlassian and doc accounts. Check your company's rules on AI tools and sensitive data. Keep the pipeline read-only on Slack, Jira and Confluence.

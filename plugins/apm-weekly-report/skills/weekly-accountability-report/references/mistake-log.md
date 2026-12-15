@@ -16,3 +16,8 @@ Every mistake made while building this skill, the cause, and the rule that preve
 | 10 | Wrote wordy action cells that narrated process | Described effort, not outcome | Outcome first. One or two sentences per cell. Cut mechanics that do not change the reader's decision. |
 | 11 | Section 5 blockers row carried last week's tickets and added "plus this week" | Copied last week's row and appended | List only the blockers in this week's Section 3. Never carry over. Never write "plus". |
 | 12 | Left a Follow-up cell as a bare "No" | Treated it as optional | Follow-up is never blank. Use `Yes — <specific action and timeframe>` or `No Follow-up`. |
+| 13 | Section 5 listed fewer tickets than Section 3 | Built the Section 5 list from memory of Section 3 | Write both ticket lists out and compare them in both directions before handing over. They must be identical. |
+| 14 | Section 4 named roles only | Over-applied a privacy habit from teaching material | Section 4 records who the author engaged. Use `Full Name (Role)` as past reports do. |
+| 15 | Dropped a carried commitment from Section 2 because it also appeared in Section 3 | Treated Section 3 as covering it | Every row of last week's Section 6 gets its own Section 2 row, even if the topic appears elsewhere. |
+| 16 | Read Jira after the sprint ended, so counts differed from the Friday snapshot | Ran the report on a later day | Reconstruct Friday from status history, or state the read date and flag it. |
+| 17 | Kept blockers as open that the author had already closed out in a meeting | Meetings are not pulled, so the outcome was invisible | Ask the author about meetings and calls with no Slack trace before deciding what is still open. |
