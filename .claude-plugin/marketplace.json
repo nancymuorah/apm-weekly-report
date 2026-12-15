@@ -1,5 +1,5 @@
 {
-  "name": "apm-skills",
+  "name": "apm-skills-test",
   "owner": {
     "name": "Nancy Muorah"
   },
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "apm-weekly-report",
+      "name": "apm-weekly-report-b",
       "source": "./plugins/apm-weekly-report",
       "author": {
         "name": "Nancy Muorah"
