@@ -1,6 +1,6 @@
 {
   "name": "apm-weekly-report",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Drafts an APM weekly accountability report from your own Slack activity, Jira sprint boards and past Confluence reports. Judgement-first writing for Blockers & Decisions and Stakeholder Touchpoints. Draft only: a human reviews and publishes.",
   "author": {
     "name": "Nancy Muorah"
